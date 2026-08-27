@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buku Kas Bendahara - Catat Pemasukan</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Inter & FontAwesome Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- HEADER -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex justify-between h-16 items-center">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
+                        <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
+                    </div>
+
+                    <div>
+                        <h1 class="font-bold text-lg text-slate-900 leading-tight">
+                            Buku Kas Bendahara
+                        </h1>
+
+                        <p class="text-xs text-slate-500">
+                            Pencatatan Pemasukan Penjualan
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+
+        <!-- RINGKASAN -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+
+            <div>
+
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Total Pendapatan Penjualan
+                </p>
+
+                <h2
+                    class="text-3xl font-extrabold text-emerald-600 mt-1"
+                    id="total-pendapatan"
+                >
+                    Rp 0
+                </h2>
+
+            </div>
+
+
+            <div class="bg-emerald-50 px-4 py-2 rounded-xl text-emerald-700 text-xs font-semibold flex items-center gap-2">
+
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+
+                <span id="total-transaksi">
+                    0 transaksi tercatat
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FORM INPUT -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+
+            <div class="p-5 border-b border-slate-100 bg-slate-50/50 flex items-center gap-3">
+
+                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h2 class="font-bold text-slate-900 text-base">
+                        Catat Pemasukan Baru
+                    </h2>
+
+                    <p class="text-xs text-slate-500">
+                        Isi data di bawah ini untuk menambahkan catatan penjualan
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form
+                id="pemasukanForm"
+                class="p-6 space-y-5"
+            >
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+
+                    <!-- NAMA PEMBELI -->
+                    <div>
+
+                        <label
+                            for="input-pembeli"
+                            class="block text-xs font-semibold text-slate-700 mb-1.5"
+                        >
+                            Nama Pembeli
+                            <span class="text-rose-500">*</span>
+                        </label>
+
+
+                        <div class="relative">
+
+                            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+
+                            <input
+                                type="text"
+                                id="input-pembeli"
+                                required
+                                placeholder="Contoh: Ahmad Budiman"
+                                class="w-full pl-9 pr-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- NOMINAL -->
+                    <div>
+
+                        <label
+                            for="input-nominal"
+                            class="block text-xs font-semibold text-slate-700 mb-1.5"
+                        >
+                            Nominal (Rp)
+                            <span class="text-rose-500">*</span>
+                        </label>
+
+
+                        <div class="relative">
+
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">
+                                Rp
+                            </span>
+
+
+                            <input
+                                type="number"
+                                id="input-nominal"
+                                min="1"
+                                step="any"
+                                required
+                                placeholder="0"
+                                class="w-full pl-10 pr-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TANGGAL -->
+                <div>
+
+                    <label
+                        for="input-datetime"
+                        class="block text-xs font-semibold text-slate-700 mb-1.5"
+                    >
+                        Tanggal & Waktu
+                        <span class="text-rose-500">*</span>
+                    </label>
+
+
+                    <div class="relative">
+
+                        <i class="fa-solid fa-calendar-days absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+
+                        <input
+                            type="datetime-local"
+                            id="input-datetime"
+                            required
+                            class="w-full pl-9 pr-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- KETERANGAN -->
+                <div>
+
+                    <label
+                        for="input-keterangan"
+                        class="block text-xs font-semibold text-slate-700 mb-1.5"
+                    >
+                        Keterangan
+                        <span class="text-rose-500">*</span>
+                    </label>
+
+
+                    <div class="relative">
+
+                        <i class="fa-solid fa-pen-to-square absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+
+
+                        <textarea
+                            id="input-keterangan"
+                            rows="3"
+                            required
+                            placeholder="Contoh: Pembelian 2 unit paket A"
+                            class="w-full pl-9 pr-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white resize-none"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BUTTON -->
+                <div class="pt-2">
+
+                    <button
+                        type="submit"
+                        class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl transition shadow-md hover:shadow-lg active:scale-98 flex items-center justify-center gap-2"
+                    >
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        Simpan Pemasukan
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- RIWAYAT TRANSAKSI -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+
+
+            <!-- HEADER RIWAYAT -->
+            <div class="p-5 border-b border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm font-bold">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h2 class="font-bold text-slate-900 text-base">
+                            Riwayat Transaksi
+                        </h2>
+
+                        <p class="text-xs text-slate-500">
+                            Daftar seluruh pemasukan yang telah dicatat
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- HAPUS SEMUA -->
+                <button
+                    type="button"
+                    id="btn-hapus-semua"
+                    class="px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold rounded-xl transition flex items-center gap-2"
+                >
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Hapus Semua Data
+
+                </button>
+
+            </div>
+
+
+
+            <!-- TABLE -->
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-left">
+
+                    <thead class="bg-slate-50 border-b border-slate-200">
+
+                        <tr>
+
+                            <th class="px-5 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                No.
+                            </th>
+
+                            <th class="px-5 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Pembeli
+                            </th>
+
+                            <th class="px-5 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Tanggal
+                            </th>
+
+                            <th class="px-5 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Keterangan
+                            </th>
+
+                            <th class="px-5 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">
+                                Nominal
+                            </th>
+
+                            <th class="px-5 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">
+                                Aksi
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody
+                        id="riwayat-body"
+                        class="divide-y divide-slate-100"
+                    >
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <!-- EMPTY STATE -->
+            <div
+                id="empty-state"
+                class="hidden py-12 text-center"
+            >
+
+                <div class="w-14 h-14 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-4">
+
+                    <i class="fa-solid fa-receipt text-xl"></i>
+
+                </div>
+
+
+                <h3 class="font-semibold text-slate-700">
+                    Belum ada transaksi
+                </h3>
+
+
+                <p class="text-xs text-slate-400 mt-1">
+                    Transaksi yang kamu simpan akan muncul di sini.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- TOAST -->
+    <div
+        id="toast-container"
+        class="fixed bottom-4 right-4 z-50 space-y-2"
+    ></div>
+
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
